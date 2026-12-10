@@ -1,0 +1,51 @@
+const daftar = [
+    'Siapa orang terakhir yang kamu stalking di media sosial?',
+    'Apa hal paling memalukan yang pernah kamu lakukan di sekolah?',
+    'Pernah pura-pura sakit supaya tidak masuk sekolah? Ceritakan!',
+    'Siapa orang yang pertama kali kamu suka? Sebutkan inisialnya.',
+    'Apa kebohongan terbesar yang pernah kamu katakan ke orang tua?',
+    'Pernah baca chat orang lain tanpa izin? Siapa yang punya HP?',
+    'Apa hal yang paling kamu sesali tahun ini?',
+    'Pernah nangis gara-gara film atau lagu? Sebutkan judulnya.',
+    'Siapa orang di grup ini yang paling kamu kagumi dan kenapa?',
+    'Apa rahasia yang belum pernah kamu ceritakan ke siapa pun?',
+    'Pernah pura-pura sibuk supaya nggak diajak keluar? Sama siapa?',
+    'Apa hal yang paling nggak kamu sukai dari dirimu sendiri?',
+    'Siapa orang yang terakhir kamu chat tengah malam? Kenapa?',
+    'Pernah suka sama teman sendiri? Siapa inisialnya?',
+    'Apa kebiasaan anehmu yang orang lain nggak tahu?',
+    'Pernah menghapus komentar orang karena nggak suka?',
+    'Apa hal paling kekanak-kanakan yang masih kamu lakukan?',
+    'Siapa orang yang paling berjasa dalam hidupmu?',
+    'Pernah bohong di wawancara kerja atau organisasi?',
+    'Apa hal yang paling kamu takutkan sampai sekarang?',
+    'Pernah nyesel sama sesuatu yang kamu posting? Ceritakan.',
+    'Apa barang paling mahal yang pernah kamu beli pakai uang sendiri?',
+    'Siapa orang yang terakhir kamu marahi? Kenapa?',
+    'Pernah pura-pura nggak lihat seseorang di jalan? Kenapa?',
+    'Apa password HP-mu? (Cukup sebutkan petunjuknya)',
+    'Pernah nangis diam-diam supaya nggak ketahuan? Kenapa?',
+    'Apa nasihat hidup yang paling kamu ingat sampai sekarang?',
+    'Siapa orang yang paling kamu rindukan saat ini?',
+    'Pernah nyontek saat ujian? Pakai cara apa?',
+    'Apa hal yang paling kamu syukuri hari ini?',
+    'Siapa orang yang ingin kamu minta maaf tapi belum kesampaian?',
+    'Pernah nge-chat mantan? Isinya apa?',
+    'Siapa orang di grup ini yang menurutmu paling susah ditebak?',
+    'Apa hal paling gila yang pernah kamu lakukan demi seseorang?',
+    'Pernah nolak ajakan nge-date? Gimana cara nolaknya?',
+    'Kalau bisa tukar hidup sama orang di grup ini, siapa yang kamu pilih?',
+    'Apa hal yang bikin kamu insecure?',
+    'Pernah baca chat mantan pakai akun fake?',
+    'Siapa temanmu yang paling sering bikin kesal?',
+    'Apa hal yang tidak pernah kamu akui di depan teman-temanmu?'
+];
+module.exports = {
+    name: 'truth',
+    aliases: ['truth'],
+    description: 'Pertanyaan truth acak',
+    handler: async (sock, msg, sender) => {
+        const t = daftar[Math.floor(Math.random() * daftar.length)];
+        await sock.sendMessage(sender, { text: '🟢 *TRUTH* 🟢\n\n' + t });
+    }
+};
