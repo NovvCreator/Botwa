@@ -119,27 +119,29 @@ async function startBot() {
             const mafiaCmd = commands['mafia'];
             const senderPn = msg.key.senderPn || sender;
             
-            for (const [grupJid, game] of mafiaCmd.games.entries()) {
-                if (game.status === 'playing' && game.phase === 'malam') {
-                    const getNumId = (jid) => jid ? jid.split('@')[0] : '';
-                    const isSameUser = (jid1, jid2) => jid1 === jid2 || getNumId(jid1) === getNumId(jid2);
-                    
-                    let rolePlayer = null;
-                    let playerJidAsli = null;
+            if (mafiaCmd && mafiaCmd.games) {
+                for (const [grupJid, game] of mafiaCmd.games.entries()) {
+                    if (game.status === 'playing' && game.phase === 'malam') {
+                        const getNumId = (jid) => jid ? jid.split('@')[0] : '';
+                        const isSameUser = (jid1, jid2) => jid1 === jid2 || getNumId(jid1) === getNumId(jid2);
+                        
+                        let rolePlayer = null;
+                        let playerJidAsli = null;
 
-                    for (const [jid, role] of game.roles.entries()) {
-                        if (isSameUser(jid, sender) || isSameUser(jid, senderPn)) {
-                            rolePlayer = role;
-                            playerJidAsli = jid;
-                            break;
+                        for (const [jid, role] of game.roles.entries()) {
+                            if (isSameUser(jid, sender) || isSameUser(jid, senderPn)) {
+                                rolePlayer = role;
+                                playerJidAsli = jid;
+                                break;
+                            }
                         }
-                    }
-                    
-                    if (rolePlayer && (rolePlayer === 'mafia' || rolePlayer === 'dokter')) {
-                        const isAlive = game.alive.some(j => isSameUser(j, playerJidAsli));
-                        if (isAlive) {
-                            await mafiaCmd.prosesAksiMalam(sock, msg, playerJidAsli, teks, grupJid, rolePlayer);
-                            return; 
+                        
+                        if (rolePlayer && (rolePlayer === 'mafia' || rolePlayer === 'dokter')) {
+                            const isAlive = game.alive.some(j => isSameUser(j, playerJidAsli));
+                            if (isAlive) {
+                                await mafiaCmd.prosesAksiMalam(sock, msg, playerJidAsli, teks, grupJid, rolePlayer);
+                                return; 
+                            }
                         }
                     }
                 }
@@ -150,7 +152,7 @@ async function startBot() {
         // === VOTE MAFIA ===
         if (teks.startsWith('vote ') || teks.startsWith('.vote ') || teks.startsWith('!vote ')) {
             const mafiaCmd = commands['mafia'];
-            if (mafiaCmd.games && mafiaCmd.games.has(sender)) {
+            if (mafiaCmd && mafiaCmd.games && mafiaCmd.games.has(sender)) {
                 const argsVote = teks.replace(/^[!.]?vote\s+/, '');
                 await mafiaCmd.prosesVote(sock, msg, sender, argsVote);
                 return;
