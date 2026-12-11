@@ -1,12 +1,22 @@
 {
   "name": "bot-baileys",
   "version": "1.0.0",
-  "description": "",
+  "description": "Bot WhatsApp berbasis Baileys untuk Termux: RPG, game, hiburan, stiker, anti-spam, auto-reconnect",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js"
   },
-  "keywords": [],
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "baileys",
+    "termux",
+    "whatsapp-bot",
+    "md-bot"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "type": "commonjs",
   "dependencies": {
     "@hapi/boom": "^10.0.1",
